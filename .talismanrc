@@ -1,18 +1,6 @@
 ﻿fileignoreconfig:
 - filename: .env.example
-  checksum: 03cbe99bcbe424ecf7a6ad7de45af87134274b47accd4a0c5cc3f784114790de
-- filename: imap_config.py
-  checksum: d88ff6f6aa476d598b6d2d3e0b997244c6f9fedf5abe7ea97b9b24646f5f683b
-- filename: start_inbox_daemon.bat
-  checksum: 0ca7b7d1ccd80597193b67e402149a9e75968dbf90ca123e7fcda586a35cc828
+  checksum: 2b8a90fd70b80a4e83692a99f816e8b50daf37413134c17c0865fc6328d7b329
 - filename: alert_engine.py
-  checksum: c1240f21d587de930077a1859b1527f47fa1b279fc7005510ceb088d74bd5a73
-- filename: db.py
-  checksum: 666bfb0b2b56377bcf939d0edc439d7b3b387a963885cdb714f8ba7c64bcf374
-- filename: inbox_classifier.py
-  checksum: a95e9ae1a71c5911150988c55bef10c72fd565c93bd38b10f1b1351fad9cd2cc
-- filename: inbox_watcher.py
-  checksum: 64037e99543d9f127a51ba65b5d928cd6b05518e2e4962c838b65bb3788a834a
-- filename: README.md
-  checksum: 0d125470e1cf714160e7c6fbb316d34d1aa3c947500a1beb56f72d0ffcbcafa8
+  checksum: 3f19dd6c8cf9bee6f8e1048b5fc09d4a2b283b113c864609416cc043ef3674e4
 version: "1.0"
