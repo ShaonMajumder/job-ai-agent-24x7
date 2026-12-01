@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Runtime logs, SQLite database & generated digests
+logs/
+*.log
+data/circulars.db
+data/circulars.db-wal
+data/circulars.db-shm
+data/circulars.db-journal
+data/digests/
+!data/.gitkeep
+!data/digests/.gitkeep
+!logs/.gitkeep
+
+# Windows & editor artifacts
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
