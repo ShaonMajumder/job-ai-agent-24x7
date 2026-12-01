@@ -1,18 +1,18 @@
-fileignoreconfig:
-- filename: config.py
-  checksum: 4e0089acad6b38226c1b4662fc8183cd7d71bf71d011de29d793870db811b63b
-- filename: show_circulars.py
-  checksum: 46afa3e95e5f3ab299e1272860e803b75900189f11f327e03eb45aa23f811049
+﻿fileignoreconfig:
+- filename: .env.example
+  checksum: 03cbe99bcbe424ecf7a6ad7de45af87134274b47accd4a0c5cc3f784114790de
+- filename: imap_config.py
+  checksum: d88ff6f6aa476d598b6d2d3e0b997244c6f9fedf5abe7ea97b9b24646f5f683b
+- filename: start_inbox_daemon.bat
+  checksum: 0ca7b7d1ccd80597193b67e402149a9e75968dbf90ca123e7fcda586a35cc828
+- filename: alert_engine.py
+  checksum: c1240f21d587de930077a1859b1527f47fa1b279fc7005510ceb088d74bd5a73
 - filename: db.py
-  checksum: d4dea863ab07a1447c062bc164f0c87e11c5d405c466aefd2df98bbe3f5cdfbb
-- filename: extractor.py
-  checksum: aa74fcb05eb1ab84796c285f4e5e9a9d699fd49f1e0f020e63b877534bb7c277
-- filename: job_circular_daemon.py
-  checksum: 2f781a2d3eb17597f9a6bdb8a1c57ceb18e75f00abf0d40e40a38c648e90fa5a
-- filename: 24_7_government_job_circular_agent_readme.md
-  checksum: dc785a40bd0e45717d95a8258b8ca4a54204c1cc1e6249db36aff9107d1fa692
+  checksum: 666bfb0b2b56377bcf939d0edc439d7b3b387a963885cdb714f8ba7c64bcf374
+- filename: inbox_classifier.py
+  checksum: a95e9ae1a71c5911150988c55bef10c72fd565c93bd38b10f1b1351fad9cd2cc
+- filename: inbox_watcher.py
+  checksum: 64037e99543d9f127a51ba65b5d928cd6b05518e2e4962c838b65bb3788a834a
 - filename: README.md
-  checksum: 510a699179fe7cbe7252f2158f4411404135fa0753e9f0ea7c7d82e5c9679e50
-- filename: dashboard.py
-  checksum: 3da2567a116fda1d2d4ba64a7c8d7d22339e7f4ec460f0b0db5c52bf904999c5
+  checksum: 0d125470e1cf714160e7c6fbb316d34d1aa3c947500a1beb56f72d0ffcbcafa8
 version: "1.0"
