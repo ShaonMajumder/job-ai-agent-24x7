@@ -1,4 +1,4 @@
-﻿import threading
+import threading
 import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox, ttk
@@ -561,6 +561,41 @@ class JobOfferAlarmDesktopWindow:
             f"Voice Phrase: \"{phrase}\"   •   Summary: {summary}"
         )
 
+    def _get_active_job_offer_ids(self) -> list[str]:
+        """Return message_ids for all currently unaccepted job_offer rows in SQLite."""
+        ids: list[str] = []
+        try:
+            for row in db.get_unaccepted_job_offers(self.db_path) or []:
+                mid = str(row.get("message_id") or "").strip()
+                if mid and mid not in ids:
+                    ids.append(mid)
+        except Exception:
+            pass
+
+        try:
+            import sqlite3
+
+            conn = sqlite3.connect(str(self.db_path), timeout=5.0)
+            try:
+                cols = {r[1] for r in conn.execute("PRAGMA table_info(email_alerts)").fetchall()}
+                if "message_id" in cols:
+                    where = ["category = 'job_offer'", "COALESCE(alarm_accepted, 0) != 1"]
+                    if "dismissed" in cols:
+                        where.append("COALESCE(dismissed, 0) != 1")
+                    if "is_dismissed" in cols:
+                        where.append("COALESCE(is_dismissed, 0) != 1")
+                    cur = conn.execute(f"SELECT message_id FROM email_alerts WHERE {' AND '.join(where)}")
+                    for (mid,) in cur.fetchall():
+                        s = str(mid or "").strip()
+                        if s and s not in ids:
+                            ids.append(s)
+            finally:
+                conn.close()
+        except Exception:
+            pass
+
+        return ids
+
     def refresh_alerts(self) -> None:
         """Reload rows from SQLite and update KPI cards, alarm banner & table."""
         if self._closing:
@@ -717,13 +752,31 @@ class JobOfferAlarmDesktopWindow:
         return None
 
     def on_accept_selected_alarm(self) -> None:
-        """Accept/stop the job offer alarm for the selected row or first active job offer."""
+        """Accept/stop active job offer alarm(s) and immediately silence audio loop."""
+        active_ids = self._get_active_job_offer_ids()
         target_id = self._resolve_target_message_id()
-        if not target_id:
+
+        if target_id and target_id not in active_ids:
+            active_ids.insert(0, target_id)
+
+        if not active_ids:
+            alert_engine.stop_alarm_playback()
+            if hasattr(self._alarm_manager, "stop_all_alarms"):
+                self._alarm_manager.stop_all_alarms()
+            self.refresh_alerts()
             messagebox.showinfo("Alarm Control", "There is no active job offer alarm to accept.")
             return
 
-        self._alarm_manager.accept_offer(target_id)
+        # Stop playback immediately before/during DB update so there is zero delay
+        alert_engine.stop_alarm_playback()
+        if hasattr(self._alarm_manager, "stop_all_alarms"):
+            self._alarm_manager.stop_all_alarms()
+
+        for mid in active_ids:
+            self._alarm_manager.accept_offer(mid)
+
+        # Ensure audio stays stopped after DB commit
+        alert_engine.stop_alarm_playback()
         self.refresh_alerts()
 
     def on_mark_replied(self) -> None:
@@ -746,7 +799,7 @@ class JobOfferAlarmDesktopWindow:
             return
         threading.Thread(
             target=alert_engine.speak_phrase,
-            args=("new job offer",),
+            args=("New job offer",),
             daemon=True,
         ).start()
 
