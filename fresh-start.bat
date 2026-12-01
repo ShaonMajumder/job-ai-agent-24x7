@@ -8,9 +8,9 @@ cd /d "%PROJECT_DIR%" || (
     exit /b 1
 )
 
-echo Stopping any running daemon.py python processes...
-taskkill /F /FI "WINDOWTITLE eq *daemon.py*" >nul 2>&1
-powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name = 'python.exe' OR Name = 'pythonw.exe'\" | Where-Object { $_.CommandLine -like '*gov-job-circular-agent*daemon.py*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
+echo Stopping any running job_circular_daemon.py python processes...
+taskkill /F /FI "WINDOWTITLE eq *job_circular_daemon.py*" >nul 2>&1
+powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name = 'python.exe' OR Name = 'pythonw.exe'\" | Where-Object { $_.CommandLine -like '*gov-job-circular-agent*job_circular_daemon.py*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
 
 echo Removing old circulars.db files, digests, and agent.log...
 if exist "data\circulars.db" del /F /Q "data\circulars.db"
@@ -30,6 +30,6 @@ set "PYTHON_EXE=%PROJECT_DIR%\.venv\Scripts\python.exe"
 if not exist "%PYTHON_EXE%" set "PYTHON_EXE=python"
 
 echo Starting fresh daemon run...
-"%PYTHON_EXE%" daemon.py
+"%PYTHON_EXE%" job_circular_daemon.py
 
 endlocal

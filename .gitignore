@@ -2,6 +2,7 @@
 .venv/
 venv/
 ENV/
+.env
 
 # Python cache & build artifacts
 __pycache__/
@@ -18,6 +19,7 @@ data/circulars.db
 data/circulars.db-wal
 data/circulars.db-shm
 data/circulars.db-journal
+data/stop_alarm.signal
 data/digests/
 !data/.gitkeep
 !data/digests/.gitkeep

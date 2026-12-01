@@ -93,7 +93,7 @@ E:\localAI\agents\gov-job-circular-agent\
 ├── fetcher.py             # Resilient HTTP client (retry/backoff/jitter) & HTML candidate parser
 ├── extractor.py           # OpenAI-compatible client for LLM classification & structured extraction
 ├── notifier.py            # Scheduled Markdown digest generator & status updater (pending -> sent)
-├── daemon.py              # 24/7 background loop running polling + scheduled digest jobs
+├── job_circular_daemon.py              # 24/7 background loop running polling + scheduled digest jobs
 ├── dashboard.py           # Local live web dashboard on http://127.0.0.1:8050
 ├── run_24x7.bat           # Orchestrates start_llamafile.bat, dashboard.bat, and continue_daemon.bat
 ├── start_llamafile.bat    # Starts local llamafile server on 127.0.0.1:8080
@@ -142,7 +142,7 @@ Before starting the daemon for 24/7 operation, configure:
 
 ## Running as a 24/7 Background Task on Windows
 
-1. Test `run_24x7.bat` (or `python daemon.py` interactively) first and inspect `logs/agent.log` and `data/digests/` to confirm new circulars are extracted and deduplicated cleanly.
+1. Test `run_24x7.bat` (or `python job_circular_daemon.py` interactively) first and inspect `logs/agent.log` and `data/digests/` to confirm new circulars are extracted and deduplicated cleanly.
 2. Run continuously in the background via `run_24x7.bat` or **Windows Task Scheduler** (configured to start at logon or boot and restart on failure), keeping the `llamafile` server, dashboard, and daemon running together.
 
 ---
@@ -190,7 +190,7 @@ mkdir data\digests, logs
 
 ### Step 4 — Core Agent Modules, LLM Filtering & Live Tracing (`[DONE]`)
 
-* **What was done:** Built and iteratively refined `config.py`, `db.py`, `fetcher.py`, `extractor.py`, `notifier.py`, and `daemon.py` to poll `bdgovtjob.net` feeds with jittered delays, retry/backoff, and candidate scoping; use the LLM to classify circulars vs. non-circular/private/garments posts and extract structured details; track `pending` vs. `sent` items in SQLite; write local Markdown digests in `data\digests`; and log every HTTP, parse, LLM, and DB/digest step in real time.
+* **What was done:** Built and iteratively refined `config.py`, `db.py`, `fetcher.py`, `extractor.py`, `notifier.py`, and `job_circular_daemon.py` to poll `bdgovtjob.net` feeds with jittered delays, retry/backoff, and candidate scoping; use the LLM to classify circulars vs. non-circular/private/garments posts and extract structured details; track `pending` vs. `sent` items in SQLite; write local Markdown digests in `data\digests`; and log every HTTP, parse, LLM, and DB/digest step in real time.
 
 ---
 

@@ -1,0 +1,18 @@
+fileignoreconfig:
+- filename: config.py
+  checksum: 4e0089acad6b38226c1b4662fc8183cd7d71bf71d011de29d793870db811b63b
+- filename: show_circulars.py
+  checksum: 46afa3e95e5f3ab299e1272860e803b75900189f11f327e03eb45aa23f811049
+- filename: db.py
+  checksum: d4dea863ab07a1447c062bc164f0c87e11c5d405c466aefd2df98bbe3f5cdfbb
+- filename: extractor.py
+  checksum: aa74fcb05eb1ab84796c285f4e5e9a9d699fd49f1e0f020e63b877534bb7c277
+- filename: job_circular_daemon.py
+  checksum: 2f781a2d3eb17597f9a6bdb8a1c57ceb18e75f00abf0d40e40a38c648e90fa5a
+- filename: 24_7_government_job_circular_agent_readme.md
+  checksum: dc785a40bd0e45717d95a8258b8ca4a54204c1cc1e6249db36aff9107d1fa692
+- filename: README.md
+  checksum: 510a699179fe7cbe7252f2158f4411404135fa0753e9f0ea7c7d82e5c9679e50
+- filename: dashboard.py
+  checksum: 3da2567a116fda1d2d4ba64a7c8d7d22339e7f4ec460f0b0db5c52bf904999c5
+version: "1.0"
